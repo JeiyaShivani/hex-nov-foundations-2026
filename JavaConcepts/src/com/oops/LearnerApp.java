@@ -23,6 +23,7 @@ public class LearnerApp {
             System.out.println("Plan: " +l.getPlan());
             System.out.println("Monthly Fee: INR. " + learnerService.monthlyFees(l.getPlan()));
             System.out.println("Course Access: " + learnerService.courseAccess(l.getPlan()));
-
+            System.out.println("-------------------------------------------------");
+        }
     }
 }
