@@ -15,8 +15,4 @@ public class LearnerDaoImpl extends LearnerDao {
     public List<?> allCoursesEnrolledByLearner(long learnerId) {
         return List.of();
     }
-    // If you extend an abstract class, you must override/implement all the abstract
-    // methods of that class
-
-
-}
+    }

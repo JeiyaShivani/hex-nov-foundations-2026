@@ -6,7 +6,6 @@ import com.oops.entity.Learner;
 import java.util.List;
 
 public class LearnerDaoV2Impl implements LearnerDaoV2 {
-    // If a class implements an interface, it needs to override all abstract methods of that interface
     @Override
     public Learner getLearnerDetailsByUsername(String username) {
         return null;
