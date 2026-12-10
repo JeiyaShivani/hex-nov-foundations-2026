@@ -16,4 +16,6 @@ public interface AdminDao {
     void instructorSignUp(Instructor instructor);
 
     List<CourseDto> getCourseInfoByDepartment();
+
+    List<CourseDto> getCourseInfoWithSorting();
 }

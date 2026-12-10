@@ -20,6 +20,7 @@ public class AuthController {
     AuthDao authDao=new AuthDaoImpl();
     Scanner sc= new Scanner(System.in);
     AdminController adminController = new AdminController();
+    LearnerController learnerController = new LearnerController();
 
     public void displayMenu(){
         IO.println("----------LOGIN MENU------------");
@@ -38,7 +39,8 @@ public class AuthController {
             IO.println("Welcome " + username+"!");
             switch(role){
                 case Role.LEARNER -> {
-
+                    int learnerId = authDao.getLearnerId(username);
+                    learnerController.process(learnerId);
                 }
                 case Role.INSTRUCTOR -> {
 
@@ -70,7 +72,11 @@ public class AuthController {
                             }
                             case 5->{
                                 List<CourseDto> list = adminController.getCourseInfoByDepartment();
-                                // list.forEach(System.out :: println);
+                                list.forEach(System.out :: println);
+                            }
+                            case 6->{
+                                List<CourseDto> list = adminController.getCourseInfoWithSorting();
+                                list.forEach(System.out :: println);
                             }
                             default -> {
                                 IO.println("Invalid input.Please try again.");

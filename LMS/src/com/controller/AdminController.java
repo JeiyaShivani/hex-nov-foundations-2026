@@ -25,6 +25,7 @@ public class AdminController {
         IO.println("3 to view learner info");//done
         IO.println("4 to view instructor info");//done
         IO.println("5 to view course info for specific department");
+        IO.println("6 to view course info with sorting options");
         IO.println("0 to Exit");
         IO.println("---------------------------");
     }
@@ -76,6 +77,7 @@ public class AdminController {
         return adminDao.getLearnerInfo();
     }
     public List<InstructorDto> getInstructorInfo() {return adminDao.getInstructorInfo();}
-    public List<CourseDto> getCourseInfoByDepartment() {return adminDao.getCourseInfoByDepartment();
-    }
+    public List<CourseDto> getCourseInfoByDepartment() {return adminDao.getCourseInfoByDepartment();}
+    public List<CourseDto> getCourseInfoWithSorting() { return adminDao.getCourseInfoWithSorting();}
+
 }
