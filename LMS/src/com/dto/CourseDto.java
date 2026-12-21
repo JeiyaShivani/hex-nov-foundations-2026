@@ -4,6 +4,7 @@ public record CourseDto(
         int courseId,
         String courseName,
         double fee,
+        int instructorId,
         String instructorName,
         String departmentName
-){}
+){ }

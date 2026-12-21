@@ -11,34 +11,6 @@ import java.sql.*;
 
 public class AuthRepository {
 
-    public int getLearnerId(String username) {
-
-        try(Connection con = DBConnection.dbConnect()) {
-
-            String sql = """
-                SELECT l.id
-                FROM learner l
-                JOIN user u ON l.user_id = u.id
-                WHERE u.username = ?
-                """;
-
-            PreparedStatement ps = con.prepareStatement(sql);
-            ps.setString(1, username);
-
-            ResultSet rs = ps.executeQuery();
-
-            if(rs.next()) {
-                return rs.getInt(1);
-            }
-
-        }
-        catch(SQLException e) {
-            e.printStackTrace();
-        }
-
-        return -1;
-    }
-
     public Role login(String username, String password)  {
 
         try (Connection con = DBConnection.dbConnect()) {
@@ -108,4 +80,5 @@ public class AuthRepository {
     }
 }
 
-    }
+
+}

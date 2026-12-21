@@ -21,7 +21,7 @@ public class DBConnection {
         //step2: establish the connection
         try {
             con = DriverManager.getConnection("jdbc:mysql://localhost:3306/lms_db_nov_2026","root","123456789");
-            IO.println("Connection established at location: "+con);
+
         }
         catch (Exception e){
             IO.println("Connection issue"+ e.getMessage());

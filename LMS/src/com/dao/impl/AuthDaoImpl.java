@@ -5,6 +5,8 @@ import com.enums.Role;
 import com.exception.InvalidCredentialsException;
 import com.model.Learner;
 import com.repository.AuthRepository;
+import com.repository.InstructorRepository;
+import com.repository.LearnerRepository;
 
 import java.sql.SQLException;
 
@@ -12,10 +14,20 @@ public class AuthDaoImpl implements AuthDao {
 
     AuthRepository authRepository = new AuthRepository();
 
+    InstructorRepository instructorRepository = new InstructorRepository();
+
+    LearnerRepository learnerRepository = new LearnerRepository();
+
     @Override
     public int getLearnerId(String username) {
-        return authRepository.getLearnerId(username);
+        return learnerRepository.getLearnerId(username);
     }
+
+    @Override
+    public int getInstructorId(String username) {
+        return instructorRepository.getInstructorId(username);
+    }
+
 
     @Override
     public Role login(String username, String password) throws InvalidCredentialsException {

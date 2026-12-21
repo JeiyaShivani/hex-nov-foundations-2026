@@ -61,6 +61,7 @@ public class AdminDaoImpl implements AdminDao {
         return filteredList;
     }
 
+
     @Override
     public List<CourseDto> getCourseInfoWithSorting() {
         List<CourseDto> list = adminRepository.getCourseInfo(); // this comes from DB

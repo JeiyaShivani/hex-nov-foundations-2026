@@ -1,5 +1,6 @@
 package com.repository;
 import com.dto.CourseDto;
+import com.dto.CourseInstructorStatDto;
 import com.dto.InstructorDto;
 import com.dto.LearnerDto;
 import com.model.Contact;
@@ -21,6 +22,7 @@ public class AdminRepository {
                     select c.id as course_id,
                     c.name as course_name,
                     c.fee,
+                    i.id as instructor_id,
                     i.name as instructor_name,
                     d.name as department_name
                     from course c
@@ -35,8 +37,10 @@ public class AdminRepository {
                         rst.getInt("course_id"),
                         rst.getString("course_name"),
                         rst.getDouble("fee"),
+                        rst.getInt("instructor_id"),
                         rst.getString("instructor_name"),
                         rst.getString("department_name")
+
                 );
                 list.add(dto);
             }
@@ -95,9 +99,9 @@ public class AdminRepository {
                     c.main_email as email,
                     coalesce(a.city , 'Not Provided') as city
                     from instructor i
-                    LEFT JOIN user u ON i.user_id = i.id
-                    LEFT JOIN contact c ON i.contact_id = c.id
-                    LEFT JOIN address a ON i.address_id = a.id;
+                    left join user u ON i.user_id = i.id
+                    left join  contact c ON i.contact_id = c.id
+                   left join  address a ON i.address_id = a.id;
                     """;
             PreparedStatement stmt = con.prepareCall(sql);
             ResultSet rst =  stmt.executeQuery();
@@ -126,9 +130,6 @@ public class AdminRepository {
 
         try {
             con = DBConnection.dbConnect();
-            con.setAutoCommit(false);
-
-            // STEP 1: Insert user
             String sql = """
                 INSERT INTO users(username, password, role, is_active)
                 VALUES (?, ?, ?, ?)
@@ -226,5 +227,33 @@ public class AdminRepository {
                 }
             }
         }
+    }
+
+    public List<CourseInstructorStatDto> getCourseInstructorStat()  {
+        List<CourseInstructorStatDto> list = new ArrayList<>();
+
+        try(Connection con = DBConnection.dbConnect()) {
+            String sql = """
+                    select i.name, count(c.id) as num_of_courses
+                    from course c
+                    JOIN instructor i ON c.instructor_id = i.id
+                    group by i.name
+                    """;
+            PreparedStatement stmt = con.prepareStatement(sql);
+            ResultSet rst =  stmt.executeQuery();
+            while(rst.next()){
+                CourseInstructorStatDto dto = new CourseInstructorStatDto(
+                        rst.getString("name"),
+                        rst.getInt("num_of_courses")
+                );
+                list.add(dto);
+            }
+
+        }
+        catch(Exception e){
+            e.printStackTrace();
+            System.out.println(e.getMessage());
+        }
+        return list;
     }
 }

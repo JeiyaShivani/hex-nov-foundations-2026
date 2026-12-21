@@ -3,8 +3,11 @@ package com.controller;
 import java.util.List;
 import java.util.Scanner;
 
+import com.dao.AdminDao;
+import com.dao.impl.AdminDaoImpl;
 import com.dao.impl.AuthDaoImpl;
 import com.dto.CourseDto;
+import com.dto.InstructorDto;
 import com.dto.LearnerDto;
 import com.enums.Role;
 import com.exception.InvalidCredentialsException;
@@ -21,6 +24,7 @@ public class AuthController {
     Scanner sc= new Scanner(System.in);
     AdminController adminController = new AdminController();
     LearnerController learnerController = new LearnerController();
+    InstructorController instructorController=new InstructorController();
 
     public void displayMenu(){
         IO.println("----------LOGIN MENU------------");
@@ -31,18 +35,27 @@ public class AuthController {
 
     public void login(){
         IO.println("Username : ");
-        String username = sc.next();
+        // i used next() earlier but then it will read till the whitespace and reads balance as pwd so use nextLine
+        String username = sc.nextLine();
         IO.println("Password : ");
         String password = sc.next();
         try{
             Role role = authDao.login(username,password);
+            AdminDao adminDao=new AdminDaoImpl();
             IO.println("Welcome " + username+"!");
             switch(role){
                 case Role.LEARNER -> {
+                    //here we have a method to get the learner id and then
+                    // passing it to the process method to be used by  view enrolled courses function
                     int learnerId = authDao.getLearnerId(username);
                     learnerController.process(learnerId);
                 }
                 case Role.INSTRUCTOR -> {
+                    //we need to get the instructor id
+                    int instructorId=authDao.getInstructorId(username);
+                    instructorController.process(instructorId);
+
+
 
                 }
                 case Role.ADMIN -> {
@@ -68,7 +81,9 @@ public class AuthController {
                                 list.forEach(System.out :: println);
                             }
                             case 4->{
-                                // do something
+
+                                List<InstructorDto> list=adminController.getInstructorInfo();
+                                list.forEach(System.out :: println);
                             }
                             case 5->{
                                 List<CourseDto> list = adminController.getCourseInfoByDepartment();
@@ -78,6 +93,15 @@ public class AuthController {
                                 List<CourseDto> list = adminController.getCourseInfoWithSorting();
                                 list.forEach(System.out :: println);
                             }
+                            case 7 -> {
+
+                                //deletion logic to be implemented
+
+                                IO.println("Enter learner ID to delete:");
+                                int learnerId = sc.nextInt();
+
+
+                            }
                             default -> {
                                 IO.println("Invalid input.Please try again.");
                             }
@@ -86,7 +110,6 @@ public class AuthController {
                 }
             }
 
-//            IO.println("Menu of " + role + " will be displayed");
         }
         catch(InvalidCredentialsException e){
             IO.println(e.getMessage());

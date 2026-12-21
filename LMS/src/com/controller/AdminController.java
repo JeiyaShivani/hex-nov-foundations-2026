@@ -20,10 +20,10 @@ public class AdminController {
 
     public void displayMenu(){
         IO.println("----------ADMIN------------");
-        IO.println("1 to onboard instructor"); //-- u guys do it
-        IO.println("2 to view course info");//done
-        IO.println("3 to view learner info");//done
-        IO.println("4 to view instructor info");//done
+        IO.println("1 to onboard instructor");
+        IO.println("2 to view course info");
+        IO.println("3 to view learner info");
+        IO.println("4 to view instructor info");
         IO.println("5 to view course info for specific department");
         IO.println("6 to view course info with sorting options");
         IO.println("0 to Exit");
@@ -50,22 +50,22 @@ public class AdminController {
         System.out.println("Enter main email: ");
         String email = sc.nextLine();
 
-        // Step 1: Create User object
+        //Step 1: Create User object
         User user = new User(username, password, Role.INSTRUCTOR, true);
 
-        // Step 2: Create Contact object
+        //Step 2: Create Contact object
         Contact contact = new Contact();
         contact.setPrimaryContact(phone);
         contact.setPrimaryEmail(email);
 
-        // Step 3: Create Instructor object
+        //Step 3: Create Instructor object
         Instructor instructor = new Instructor();
         instructor.setName(name);
         instructor.setSalary(salary);
         instructor.setUser(user);
         instructor.setContact(contact);
 
-        // Step 4: Pass object to DAO
+        //Step 4: Pass object to DAO
         adminDao.instructorSignUp(instructor);
 
     }

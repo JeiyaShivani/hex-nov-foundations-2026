@@ -3,10 +3,6 @@ package com.main;
 import java.util.Scanner;
 
 import com.controller.AuthController;
-import com.dao.AuthDao;
-import com.dao.impl.AuthDaoImpl;
-import com.enums.Role;
-import com.exception.InvalidCredentialsException;
 
 public class LMSApp {
     void main(){
@@ -28,7 +24,7 @@ public class LMSApp {
                 }
                 case 2-> {
                     authController.signUp();
-                    IO.println("SignUp success , please login");
+                    IO.println("SignUp success...please login");
                 }
             }
         }

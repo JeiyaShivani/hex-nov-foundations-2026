@@ -18,4 +18,6 @@ public interface AdminDao {
     List<CourseDto> getCourseInfoByDepartment();
 
     List<CourseDto> getCourseInfoWithSorting();
+
+//    void deleteLearner(int learnerId);
 }
